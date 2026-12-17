@@ -210,7 +210,7 @@ nav a:hover{color:var(--red)}
   <div><b>3 jobs</b><span>retail, office admin &amp; IT, Australia Post</span></div>
   <div><b>Distinction</b><span>Bachelor of IT, RMIT University</span></div>
   <div><b>3 languages</b><span>English, Thai and Lao</span></div>
-  <div><b>30 designs</b><span>posters, menus, logos &amp; cards</span></div>
+  <div><b>30+ designs</b><span>posters, menus, logos &amp; cards</span></div>
 </div></div>
 
 
@@ -256,19 +256,131 @@ nav a:hover{color:var(--red)}
 .ide-status .sp{flex:1}
 @media(max-width:600px){.ide-body{grid-template-columns:minmax(0,1fr)}.ide-side{display:none}.ide{font-size:12px}.ide-code{height:300px}}
 </style>
+<style>
+/* ===== CODING STYLE for About, Experience, Skills ===== */
+.ch{font:600 clamp(28px,4vw,40px)/1.15 "JetBrains Mono",ui-monospace,monospace!important;letter-spacing:-.02em}
+.ch i{font-style:normal;color:#ff6b8b;margin-right:10px}
+.ch em{font-style:normal;color:#7d6a85;font-size:.55em;font-weight:400;margin-left:12px}
+.ch .caret{display:inline-block;width:.55em;height:.9em;background:#ff6b8b;margin-left:6px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+#about,#experience,#skills{background:#1e1724;color:#e9dcea}
+#about h2,#experience h2,#skills h2{color:#fff}
+#about .readme{background:#150f19;border:1px solid #ffffff14;border-radius:16px;overflow:hidden}
+#about .rm-top{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#110c14;border-bottom:1px solid #ffffff10;font:600 12.5px "JetBrains Mono",monospace;color:#a493a8}
+#about .rm-top i{width:10px;height:10px;border-radius:2px;background:#56b6f7}
+#about .rm-body{padding:22px 24px 24px}
+#about .rm-body h3{margin:0 0 12px;font:600 20px "JetBrains Mono",monospace;color:#fff}
+#about .rm-body h3 span,#about .rm-body h4 span{color:#ff6b8b}
+#about .rm-body h4{margin:18px 0 10px;font:600 15px "JetBrains Mono",monospace;color:#fff}
+#about .rm-body p{color:#d6c8d9;font-size:16.5px;margin:0 0 12px}
+#about .rm-body p b{color:#ffd27a;font-weight:700}
+#about .qf{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+#about .qf li{background:#ffffff08;border:1px solid #ffffff12;font:500 13.5px "JetBrains Mono",monospace;color:#ffd27a;border-radius:10px;padding:9px 12px}
+#about .qf b{display:inline;font-size:13.5px;color:#8fd3ff;font-weight:500}
+#about .qf b::after{content:": ";color:#e9dcea}
+#about .ide{box-shadow:0 30px 70px #0007,0 0 0 1px #ffffff1a}
+/* skills as code files */
+#skills .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.ccard{background:#150f19;border:1px solid #ffffff14;border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.ccard:hover{transform:translateY(-5px);border-color:#ff6b8b88;box-shadow:0 18px 40px -10px #ff6b8b55}
+.ctab{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#110c14;border-bottom:1px solid #ffffff10;font:600 12.5px "JetBrains Mono",monospace;color:#f3e5f3}
+.ctab i{width:9px;height:9px;border-radius:2px;background:#f7df1e}
+.ctab span{margin-left:auto;color:#7d6a85;font-weight:400}
+.ccard pre{margin:0;padding:14px 16px 16px;font:13px/1.7 "JetBrains Mono",monospace;white-space:pre-wrap;word-break:break-word;color:#e9dcea}
+.ccard .k{color:#ff7eb6}.ccard .v{color:#7ee0a8}.ccard .p{color:#8fd3ff}.ccard .s{color:#ffd27a}.ccard .c{color:#7d6a85;font-style:italic}
+/* experience as git log */
+#experience .tl2{border-left:2px dashed #ff6b8b66}
+#experience .tl2>li{background:#150f19;border:1px solid #ffffff14;transition:border-color .3s,transform .3s}
+#experience .tl2>li:hover{border-color:#ff6b8b88;transform:translateX(4px)}
+#experience .tl2>li::before{background:#1e1724;border:3px solid #ff6b8b;box-shadow:0 0 0 4px #1e1724,0 0 14px #ff6b8b88}
+#experience .when{font:600 13px "JetBrains Mono",monospace;color:#ffd27a}
+#experience .when::before{content:"commit " attr(data-h) "  ";color:#c3a6ff}
+#experience .tl2:first-of-type>li:first-child .when::after{content:"  (HEAD → main)";color:#7ee0a8}
+#experience .tl2 h3{color:#fff;margin-top:4px}
+#experience .org{font:500 13.5px "JetBrains Mono",monospace;color:#8fd3ff}
+#experience .org::before{content:"@ ";color:#ff7eb6}
+#experience .pts{list-style:none;padding-left:0}
+#experience .pts li{color:#d6c8d9;padding-left:22px;position:relative}
+#experience .pts li::before{content:"+";position:absolute;left:4px;color:#7ee0a8;font:700 15px "JetBrains Mono",monospace}
+#experience .cmd,#skills .cmd{font:500 14px "JetBrains Mono",monospace;color:#7d6a85;margin:8px 0 0}
+#experience .cmd b,#skills .cmd b{color:#ff7eb6;font-weight:500}
+</style>
+<style>
+/* ===== DARK CODE THEME from About me to the bottom ===== */
+#about,#bring,#experience,#skills,#toolbox,#how,#projects,#cookie,#contact,body>footer{--bg:#1e1724;--bg2:#150f19;--ink:#f3e5f3;--soft:#bfaec4;--line:#ffffff1c;--red:#ff6b8b;background:var(--bg);color:var(--ink)}
+#bring,#how,#cookie{background:#19131d!important}
+#projects{background:#1e1724!important}
+#bring h2,#how h2,#projects h2,#cookie h2,#contact h2,#toolbox h2{color:#fff}
+.cmd{font:500 14px "JetBrains Mono",monospace;color:#7d6a85;margin:8px 0 0}.cmd b{color:#ff7eb6;font-weight:500}
+/* what I bring */
+#bring .bring div{background:#150f19;border:1px solid #ffffff14;border-radius:16px;position:relative;padding-top:42px;transition:transform .3s,border-color .3s,box-shadow .3s}
+#bring .bring div::before{content:"strength.md";position:absolute;top:0;left:0;right:0;padding:8px 14px;background:#110c14;border-bottom:1px solid #ffffff10;border-radius:16px 16px 0 0;font:600 12px "JetBrains Mono",monospace;color:#a493a8}
+#bring .bring div:hover{transform:translateY(-5px);border-color:#ff6b8b88;box-shadow:0 18px 40px -10px #ff6b8b55}
+#bring .bring q{font:500 15px/1.55 "JetBrains Mono",monospace;color:#ffd27a;border-left:3px solid #ff6b8b;padding-left:12px}
+#bring .bring h3{font:600 15px "JetBrains Mono",monospace;color:#8fd3ff}
+#bring .bring h3::before{content:"## ";color:#ff6b8b}
+#bring .bring p{color:#cfc2d3}
+/* how I work */
+#how .steps li{background:#150f19;border:1px solid #ffffff14;border-radius:16px}
+#how .steps li::before{background:transparent;border:2px solid #ff6b8b;color:#ff6b8b;font-family:"JetBrains Mono",monospace;content:counter(st,decimal-leading-zero)}
+#how .steps b{font-family:"JetBrains Mono",monospace;color:#fff}
+#how .steps span{color:#cfc2d3}
+#how p{color:#bfaec4!important}
+#how .learn span{background:transparent;border:1.5px dashed #ff6b8b88;color:#ffd27a;font:500 14px "JetBrains Mono",monospace}
+#how .learn span::before{content:"→ ";color:#ff6b8b}
+/* projects */
+#projects p{color:#cfc2d3}
+#projects .sc h3{color:#fff}
+#projects .sc li{color:#d6c8d9}#projects .sc li b{color:#ffd27a}
+#projects .tags span{background:#ffffff0f;border:1px solid #ffffff18;color:#8fd3ff;font:500 13px "JetBrains Mono",monospace}
+#projects .tabs button{background:#150f19;color:#d6c8d9;border-color:#ffffff1c}
+#projects .tabs button[aria-selected=true]{background:#ff6b8b;color:#1e1724;border-color:#ff6b8b}
+#projects .capt{color:#fff}
+#projects .sc .tag{background:#ff6b8b22;color:#ff8fab;border:1px solid #ff6b8b55;font:600 12px "JetBrains Mono",monospace}
+#projects .gh h3,#projects h3[style]{color:#fff;font-family:"JetBrains Mono",monospace}
+#projects .fd{background:#150f19;border-color:#ffffff14}
+#projects .fd b{color:#fff}
+#projects .fd .cnt{background:#ff6b8b22;color:#ff8fab}
+#projects .fd .stack::before,#projects .fd .stack::after{background:#ff6b8b}
+#projects .card{background:#150f19;border:1px solid #ffffff14;border-radius:16px;position:relative;padding-top:46px;transition:transform .3s,border-color .3s,box-shadow .3s}
+#projects .card::before{content:var(--fn,"project");position:absolute;top:0;left:0;right:0;padding:8px 14px;background:#110c14;border-bottom:1px solid #ffffff10;border-radius:16px 16px 0 0;font:600 12px "JetBrains Mono",monospace;color:#a493a8}
+#projects .card:hover{border-color:#ff6b8b88;box-shadow:0 18px 40px -10px #ff6b8b55}
+#projects .card h3{font-family:"JetBrains Mono",monospace;color:#fff;font-size:16px}
+#projects .pins{color:#a493a8;font-family:"JetBrains Mono",monospace}
+#projects .demo-btn{background:#ff6b8b;color:#1e1724;box-shadow:0 10px 24px #ff6b8b40}
+/* cookie */
+#cookie p{color:#cfc2d3}#cookie p b{color:#ffd27a}
+#cookie .facts li{background:#150f19;border:1px solid #ffffff14;font:500 14px "JetBrains Mono",monospace;color:#ffd27a}
+#cookie .facts b{color:#8fd3ff}
+#cookieArt{background:radial-gradient(circle at 50% 40%,#fff6f9,#fbe3ec 60%,#f3c9d8)!important;border-color:#ffffff22!important}
+/* contact + footer */
+#contact{background:#110c14!important;color:#f3e5f3}
+#contact h2{font-size:clamp(30px,5vw,52px)!important}
+#contact p{color:#bfaec4}
+#contact .btn{background:#ff6b8b;color:#1e1724;font-family:"JetBrains Mono",monospace}
+#contact .btn.alt{background:transparent;border:1.5px solid #ffffff40;color:#f3e5f3}
+#contact .btn.alt:hover{border-color:#ff6b8b}
+#projects .sc h3{font:700 clamp(26px,3.4vw,36px)/1.15 "JetBrains Mono",monospace!important;letter-spacing:-.02em}
+html,body{background:#0c080e}
+body>footer{background:#0c080e!important;color:#7d6a85;font-family:"JetBrains Mono",monospace;font-size:13px}
+</style>
 <!-- ===== ABOUT ME — edit the two paragraphs below ===== -->
 <section id="about"><div class="wrap about">
   <div>
-    <h2>about me</h2>
-    <p>I’m Kathty, a Bachelor of IT graduate from RMIT (with Distinction) based in Springvale. I’ve worked in an office, a shop and a busy parcel centre, so I’m used to helping people, keeping records right and getting things done on time.</p>
-    <p>At the Peetha Group I looked after payroll, rosters, invoices and employee records, gave staff IT support and designed logos, wine labels and posters. I speak English, Thai and Lao, and I’m looking for a full-time role in administration, customer service or IT support in Melbourne.</p>
+    <h2 class="ch"><i>&gt;</i>about_me<b class="caret"></b></h2>
+    <p class="cmd" style="font:500 14px 'JetBrains Mono',monospace;color:#7d6a85;margin:8px 0 20px"><b style="color:#ff7eb6;font-weight:500">$</b> cat README.md</p>
+    <div class="readme rv"><div class="rm-top"><i></i>README.md</div><div class="rm-body">
+    <h3><span>#</span> Hi, I’m Kathty</h3>
+    <p>I’m Kathty, a <b>Bachelor of IT</b> graduate from RMIT (with <b>Distinction</b>) based in Springvale. I’ve worked in an office, a shop and a busy parcel centre, so I’m used to helping people, keeping records right and getting things done on time.</p>
+    <p>At the Peetha Group I looked after <b>payroll, rosters, invoices</b> and employee records, gave staff IT support and designed logos, wine labels and posters. I speak English, Thai and Lao, and I’m looking for a full-time role in <b>administration, customer service or IT support</b> in Melbourne.</p>
     <p>I learn new software quickly, I write things down carefully, and I’m happy to ask a senior colleague when I reach something I can’t solve. I’m ready to start full time, I’m happy with hybrid work, and I’d love to join a team for the long term.</p>
+    <h4><span>##</span> quick facts</h4>
     <ul class="qf">
-      <li><b>Location</b>Springvale, VIC</li>
-      <li><b>Work rights</b>Australian citizen</li>
-      <li><b>Availability</b>Full time</li>
-      <li><b>Licence</b>Full driver’s licence</li>
+      <li><b>location</b>"Springvale, VIC"</li>
+      <li><b>workRights</b>"Australian citizen"</li>
+      <li><b>availability</b>"Full time"</li>
+      <li><b>licence</b>"Full driver’s licence"</li>
     </ul>
+    </div></div>
   </div>
   <div class="ide rv" id="ide" aria-label="Code editor introducing Kathty">
     <div class="ide-top"><i></i><i></i><i></i><span>kathty-portfolio · Visual Studio Code</span></div>
@@ -299,7 +411,8 @@ nav a:hover{color:var(--red)}
 .bring p{margin:0;color:var(--soft);font-size:15px}
 </style>
 <section id="bring"><div class="wrap">
-  <h2>what I bring</h2>
+  <h2 class="ch"><i>&gt;</i>what_i_bring<em>()</em></h2>
+  <p class="cmd"><b>$</b> cat strengths.md</p>
   <div class="bring">
     <div><q>People want to feel heard first, then helped quickly and clearly.</q><h3>Customer service</h3><p>Years of greeting customers, answering questions and staying calm and polite with people who are stressed or confused.</p></div>
     <div><q>Most people don’t want a lecture. They want the problem fixed and a clear explanation.</q><h3>IT support</h3><p>I find out what’s actually happening, work through it step by step, explain the fix in plain words and escalate what I can’t solve.</p></div>
@@ -320,20 +433,22 @@ nav a:hover{color:var(--red)}
 </style>
 <section id="experience"><div class="wrap cols">
   <div>
-    <h2>experience</h2>
+    <h2 class="ch"><i>&gt;</i>experience<em>.log</em></h2>
+    <p class="cmd"><b>$</b> git log --work</p>
     <ul class="tl2">
-      <li><div class="when">Nov 2026 – now</div><h3>Mail Officer (Christmas Casual)</h3><div class="org">Australia Post, Bayswater · via Synergie</div><ul class="pts"><li>Sort mail and parcels quickly and accurately during the Christmas rush</li><li>Follow site safety procedures and work with the team to hit daily targets</li><li>Stay reliable and on time in a fast-paced, high-volume workplace</li></ul></li>
-      <li><div class="when">2024 – 2025</div><h3>IT &amp; Administration Assistant</h3><div class="org">Peetha Group of Companies · Ammy Thai &amp; Khmer Beauty Salon · Ammy Bangkok</div><ul class="pts"><li>The go-to person for customer and staff enquiries, by phone, email and at the front desk</li><li>Managed rosters and scheduling, processed payroll and kept employee records up to date</li><li>Prepared invoices and kept bookkeeping accurate in Xero and QuickBooks</li><li>Handled confidential employee and payroll information carefully</li><li>Gave staff everyday IT support and helped improve daily processes</li><li>Designed postcards, wine labels, concert posters, menus, logos and invitations</li></ul></li>
-      <li><div class="when">2021 – 2023</div><h3>Retail Customer Service Assistant</h3><div class="org">Amphai Thai Shop</div><ul class="pts"><li>Greeted customers and helped them find products, answer questions and make purchases</li><li>Processed cash and EFTPOS payments accurately</li><li>Received and checked deliveries, restocked shelves and kept stock levels up to date</li><li>Kept the shop clean and organised, front and back</li></ul></li>
+      <li><div class="when" data-h="c4ca423">Nov 2026 – now</div><h3>Mail Officer (Christmas Casual)</h3><div class="org">Australia Post, Bayswater · via Synergie</div><ul class="pts"><li>Sort mail and parcels quickly and accurately during the Christmas rush</li><li>Follow site safety procedures and work with the team to hit daily targets</li><li>Stay reliable and on time in a fast-paced, high-volume workplace</li></ul></li>
+      <li><div class="when" data-h="c81e728">2024 – 2025</div><h3>IT &amp; Administration Assistant</h3><div class="org">Peetha Group of Companies · Ammy Thai &amp; Khmer Beauty Salon · Ammy Bangkok</div><ul class="pts"><li>The go-to person for customer and staff enquiries, by phone, email and at the front desk</li><li>Managed rosters and scheduling, processed payroll and kept employee records up to date</li><li>Prepared invoices and kept bookkeeping accurate in Xero and QuickBooks</li><li>Handled confidential employee and payroll information carefully</li><li>Gave staff everyday IT support and helped improve daily processes</li><li>Designed postcards, wine labels, concert posters, menus, logos and invitations</li></ul></li>
+      <li><div class="when" data-h="eccbc87">2021 – 2023</div><h3>Retail Customer Service Assistant</h3><div class="org">Amphai Thai Shop</div><ul class="pts"><li>Greeted customers and helped them find products, answer questions and make purchases</li><li>Processed cash and EFTPOS payments accurately</li><li>Received and checked deliveries, restocked shelves and kept stock levels up to date</li><li>Kept the shop clean and organised, front and back</li></ul></li>
     </ul>
   </div>
   <div>
-    <h2>education</h2>
+    <h2 class="ch"><i>&gt;</i>education<em>.log</em></h2>
+    <p class="cmd"><b>$</b> git log --study</p>
     <ul class="tl2">
-      <li><div class="when">2024 – 2025 · Distinction</div><h3>Bachelor of Information Technology</h3><div class="org">RMIT University</div></li>
-      <li><div class="when">2022 – 2024</div><h3>Associate Degree &amp; Diploma of IT</h3><div class="org">RMIT University</div></li>
-      <li><div class="when">Training</div><h3>Short courses</h3><div class="org">VU22787 Prepare for Employment · BSBTWK201 Work Effectively with Others</div></li>
-      <li><div class="when">Extras</div><h3>Languages &amp; licence</h3><div class="org">English (excellent) · Thai (fluent) · Lao (native) · Full driver’s licence · Australian citizen</div></li>
+      <li><div class="when" data-h="a87ff67">2024 – 2025 · Distinction</div><h3>Bachelor of Information Technology</h3><div class="org">RMIT University</div></li>
+      <li><div class="when" data-h="e4da3b7">2022 – 2024</div><h3>Associate Degree &amp; Diploma of IT</h3><div class="org">RMIT University</div></li>
+      <li><div class="when" data-h="1679091">Training</div><h3>Short courses</h3><div class="org">VU22787 Prepare for Employment · BSBTWK201 Work Effectively with Others</div></li>
+      <li><div class="when" data-h="8f14e45">Extras</div><h3>Languages &amp; licence</h3><div class="org">English (excellent) · Thai (fluent) · Lao (native) · Full driver’s licence · Australian citizen</div></li>
     </ul>
   </div>
 </div></section>
@@ -347,7 +462,8 @@ nav a:hover{color:var(--red)}
 .tags span{background:var(--bg);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
 </style>
 <section id="skills"><div class="wrap">
-  <h2>skills</h2>
+  <h2 class="ch"><i>&gt;</i>skills<em>.map()</em></h2>
+  <p class="cmd"><b>$</b> ls ./skills</p>
   <div class="grid" id="skillGrid"></div>
 </div></section>
 
@@ -375,7 +491,8 @@ nav a:hover{color:var(--red)}
 @media (prefers-reduced-motion:reduce){.tb-t{opacity:1;transform:none}}
 </style>
 <section id="toolbox"><div class="wrap">
-  <h2>my toolbox</h2>
+  <h2 class="ch"><i>&gt;</i>toolbox<em>/</em></h2>
+  <p class="cmd"><b>$</b> npm list --all</p>
   <p class="lead">Everything I’ve used at work and at RMIT, from bookkeeping and payroll to design and cloud deployment.</p>
   <div class="tb-stats"><div><b id="tbCount">0</b><span>tools &amp; skills</span></div><div><b id="tbGroups">0</b><span>areas</span></div><div><b>3</b><span>languages spoken</span></div></div>
   <div class="tb-groups" id="tbGroupsEl"></div>
@@ -391,19 +508,21 @@ nav a:hover{color:var(--red)}
 .mt{margin-top:56px}
 </style>
 <section id="how"><div class="wrap">
-  <h2>how I work</h2>
+  <h2 class="ch"><i>&gt;</i>how_i_work<em>()</em></h2>
+  <p class="cmd"><b>$</b> run workflow.sh</p>
   <ol class="steps">
     <li><b>Listen first</b><span>Find out what the person actually needs before jumping in.</span></li>
     <li><b>Work it out</b><span>Break the problem down step by step until I find the cause.</span></li>
     <li><b>Fix &amp; explain</b><span>Sort it out and explain it simply, or pass it to the right person.</span></li>
     <li><b>Check &amp; record</b><span>Double-check the details and keep clear, accurate records.</span></li>
   </ol>
-  <h2 class="mt">currently learning</h2>
+  <h2 class="ch mt"><i>&gt;</i>learning<em>.queue</em></h2>
   <p style="color:var(--soft);max-width:60ch">Things I haven’t used at work yet and am keen to pick up in my next role.</p>
   <div class="learn"><span>MYOB</span><span>Ticketing systems &amp; SLAs</span><span>Microsoft 365 admin</span><span>Network troubleshooting (TCP/IP, DNS)</span><span>Video editing</span><span>Sales</span></div>
 </div></section>
 <section id="projects" style="background:var(--bg2)"><div class="wrap">
-  <h2>projects</h2>
+  <h2 class="ch"><i>&gt;</i>projects<em>/</em></h2>
+  <p class="cmd"><b>$</b> ls ./projects</p>
   <p style="color:var(--soft);max-width:62ch">Real work from my jobs and my RMIT degree.</p>
   <!-- ===== DESIGN GALLERY — images live in the "work" folder; the list is in the script under GALLERY ===== -->
   <style>
@@ -452,7 +571,7 @@ nav a:hover{color:var(--red)}
 #lb[open]{animation:fadeIn .3s}@keyframes fadeIn{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.gal button{opacity:1;transform:none}.wall .row{animation:none}}
 </style>
-<div class="gh"><div><h3>Design work</h3><p>Posters, menus, logos, business cards, tickets and more, designed for the Peetha Group, Ammy Bangkok Restaurant and Ammy Thai &amp; Khmer Beauty Salon. Pick a folder and the designs play one by one. Tap a design to see it full size.</p></div></div>
+<div class="gh"><div><h3>Design work</h3><p>A few favourites from my work for the Peetha Group, Ammy Bangkok Restaurant and Ammy Thai &amp; Khmer Beauty Salon. Pick a folder and they play one by one. More examples available on request.</p></div></div>
   <style>
 .df{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px;margin:24px 0 8px;align-items:start}
 .stage{position:relative;border-radius:24px;overflow:hidden;background:#1e1724;box-shadow:0 30px 60px #3a1d3833;outline-offset:4px}
@@ -488,7 +607,7 @@ nav a:hover{color:var(--red)}
 .fd:hover .stack img:nth-child(3),.fd[aria-pressed=true] .stack img:nth-child(3){transform:translateX(-50%) rotate(20deg) translateX(24px) translateY(-8px)}
 .fd b{display:block;font-size:17px}.fd small{color:var(--soft);font-size:14px}
 .fd .cnt{position:absolute;top:12px;right:14px;font-weight:800;font-size:12px;color:var(--red);background:var(--bg);border-radius:99px;padding:3px 10px}
-@media(max-width:860px){.df{grid-template-columns:1fr}.folders{grid-template-columns:repeat(5,minmax(200px,1fr));overflow-x:auto;padding:4px 2px 10px;order:-1}.fd{grid-template-columns:96px minmax(0,1fr)}}
+@media(max-width:860px){.df{grid-template-columns:1fr}.folders{grid-template-columns:repeat(4,minmax(200px,1fr));overflow-x:auto;padding:4px 2px 10px;order:-1}.fd{grid-template-columns:96px minmax(0,1fr)}}
 </style>
   <div class="df">
     <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Design viewer">
@@ -610,7 +729,7 @@ nav a:hover{color:var(--red)}
     <div id="ckFx"></div>
   </div>
   <div>
-    <h2>meet cookie</h2>
+    <h2 class="ch"><i>&gt;</i>meet_cookie<em>.css</em></h2>
     <p>My girl, my coding buddy and the star of <b>Code with Cookie</b>. Tap her to give her a pet.</p>
     <ul class="facts">
       <li><b>Looks:</b> a tabby with orange patches, white socks and green eyes</li>
@@ -646,7 +765,7 @@ footer{text-align:center;padding:22px;font-size:14px;color:var(--soft)}
 </style>
 <!-- ===== CONTACT — your email and Instagram ===== -->
 <section id="contact"><div class="wrap">
-  <h2>let’s work together</h2>
+  <h2 class="ch"><i>&gt;</i>kathty.hire<em>()</em><b class="caret"></b></h2>
   <p>Hiring for admin, customer service, IT support or design? I’d love to hear from you. References available on request.</p>
   <div class="btns">
     <a class="btn" href="https://www.instagram.com/codeby_mee/">Instagram @codeby_mee</a>
@@ -676,8 +795,14 @@ const projects=[
   ["Code with Cookie","Short coding-basics lessons on Instagram, hosted by my cat.",["Video","Teaching"]]
 ];
 const card=([h,p,t])=>`<div class="card"><h3>${h}</h3><p>${p}</p><div class="tags">${t.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
-document.getElementById('skillGrid').innerHTML=skills.map(card).join('');
-document.getElementById('projGrid').innerHTML=projects.map(card).join('');
+const e2=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const camel=t=>t.replace(/&/g,' and ').split(/[^A-Za-z]+/).filter(Boolean).map((w,i)=>i?w[0].toUpperCase()+w.slice(1).toLowerCase():w.toLowerCase()).join('');
+document.getElementById('skillGrid').innerHTML=skills.map(([h,p,t])=>`<div class="ccard"><div class="ctab"><i></i>${camel(h)}.js<span>${t.length} items</span></div><pre><span class="c">// ${e2(h)}</span>
+<span class="k">export const</span> <span class="v">${camel(h)}</span> = {
+  <span class="p">about</span>: <span class="s">"${e2(p)}"</span>,
+  <span class="p">tools</span>: [${t.map(x=>`<span class="s">"${e2(x)}"</span>`).join(', ')}],
+};</pre></div>`).join('');
+document.getElementById('projGrid').innerHTML=projects.map(card).join('');document.querySelectorAll('#projGrid .card').forEach((c,i)=>c.style.setProperty('--fn',JSON.stringify(projects[i][0].toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/')));
 
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -739,7 +864,7 @@ let W=0,H=0,dpr=1,base=1;
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;base=Math.max(.85,Math.min(1.5,W/800))}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 
-const cats=['cookie','mochi','pepper','snow'].map((n,i)=>({n,x:W*(.2+i*.2),y:H*(.55+(i%2)*.2),tx:0,ty:0,dir:1,state:'sit',timer:Math.random()*3,seed:i*1.7,speed:70+i*12,happy:0,prints:0}));
+const cats=['snow'].map((n,i)=>({n,x:W*(.2+i*.2),y:H*(.55+(i%2)*.2),tx:0,ty:0,dir:1,state:'sit',timer:Math.random()*3,seed:i*1.7,speed:70+i*12,happy:0,prints:0}));
 let yarn={x:-99,y:-99,on:0}, fish=null, prints=[], hearts=[];
 
 function inkColor(){return getComputedStyle(document.body).color}
@@ -844,11 +969,10 @@ const GALLERY=[
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ===== DESIGN FOLDERS — choose which designs go in each folder (file names from GALLERY) =====
 const FOLDERS=[
- ["Best picks","My favourite designs",["copy-show-poster.jpg","thai-night-poster.jpg","christmas-party.jpg","menu-4.jpg","salon-price-list.jpg","logo-ammy-bangkok.jpg","card-wine-back.jpg","loyalty-card.jpg"]],
- ["Posters","Events & invitations",g=>g[2]==="Posters"],
- ["Menus","Menus & price lists",g=>g[2]==="Menus"],
- ["Branding","Logos & business cards",g=>g[2]==="Logos"||g[2]==="Business cards"],
- ["Tickets & more","Tickets, cards & labels",g=>g[2]==="Tickets & more"]
+ ["Posters","Event posters & invitations",["copy-show-poster.jpg","thai-night-poster.jpg","christmas-party.jpg"]],
+ ["Menus","Menu & price list",["menu-4.jpg","salon-price-list.jpg"]],
+ ["Branding","Logo & business cards",["logo-ammy-bangkok.jpg","card-wine-back.jpg","card-salon-front.jpg"]],
+ ["Tickets & more","Loyalty card & ticket",["loyalty-card.jpg","ticket-3.jpg"]]
 ].map(([n,d,f])=>[n,d,Array.isArray(f)?f.map(x=>GALLERY.find(g=>g[0]===x)).filter(Boolean):GALLERY.filter(f)]);
 let shown=FOLDERS[0][2],li=0,fi=0;
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
@@ -1059,7 +1183,7 @@ if(!still){let wi=0,ci=words[0].length,del=true;
     if(del){ci--;if(ci<0){del=false;wi=(wi+1)%words.length;ci=0}}
     else{ci++;if(ci>words[wi].length){del=true;setTimeout(tick,1600);return}}
     tw.textContent=words[wi].slice(0,Math.max(ci,0));setTimeout(tick,del?40:85)})();}
-document.querySelectorAll('section h2,.pol figure,.sc,.tl2>li,.bring>div,.steps li,.hl .wrap>div,.card,.code,.facts li,#cookieArt,.about p').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*.1+'s'});
+document.querySelectorAll('section h2,.ccard,.pol figure,.sc,.tl2>li,.bring>div,.steps li,.hl .wrap>div,.card,.code,.facts li,#cookieArt,.about p').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*.1+'s'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // sparkle trail
