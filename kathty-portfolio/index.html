@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kathty Phanhthavong | IT, Admin & Design Portfolio</title>
+<meta name="description" content="Portfolio of Kathty Phanhthavong: RMIT IT graduate (Distinction) with experience in administration, customer service, IT support and graphic design. Melbourne, VIC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff8ef; --paper:#ffffff; --ink:#2b2320; --muted:#6f625b;
+  --cookie:#c98a4b; --cookie-dark:#8a5a2b; --berry:#d9485f; --mint:#2f8f7a;
+  --line:#efe2d3; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+a{color:var(--berry)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,248,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--cookie)}
+.links{display:flex;gap:22px}
+.links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+.links a:hover{color:var(--berry)}
+@media(max-width:700px){.links{gap:12px}.links a{font-size:.82rem}.links .hide-sm{display:none}}
+
+/* hero */
+.hero{padding:80px 0 40px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:#fde7d2;color:var(--cookie-dark);font-weight:700;padding:6px 14px;border-radius:99px;font-size:.85rem;margin-bottom:18px}
+.hero h1{font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--berry)}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink);transition:transform .15s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.langs{margin-top:22px;color:var(--muted);font-size:.95rem}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:50px}}
+
+/* big cat */
+.cat-stage{display:flex;justify-content:center}
+.bigcat{width:min(330px,80vw);overflow:visible}
+.bigcat .tail{transform-origin:212px 210px;animation:wag 2.2s ease-in-out infinite}
+.bigcat .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.bigcat .head{transform-origin:150px 150px;animation:tilt 6s ease-in-out infinite}
+.bigcat .ear-l{transform-box:fill-box;transform-origin:bottom center;animation:twitch 5s infinite}
+.bigcat .zz{animation:float 3s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+@keyframes twitch{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-12deg)}88%{transform:rotate(0)}}
+@keyframes float{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-8px);opacity:.5}}
+
+/* sections */
+section{padding:70px 0}
+.sec-title{display:flex;align-items:baseline;gap:14px;margin-bottom:30px}
+.sec-title h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.sec-title .paw{font-size:1.4rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.about p{font-size:1.08rem;max-width:760px;margin-bottom:14px}
+
+.timeline{display:grid;gap:18px}
+.job{display:grid;grid-template-columns:150px 1fr;gap:20px}
+.job .when{font-weight:700;color:var(--cookie-dark)}
+.job h3{font-size:1.2rem}
+.job .where{color:var(--muted);font-weight:600;margin-bottom:8px}
+.job ul{padding-left:20px}
+@media(max-width:640px){.job{grid-template-columns:1fr;gap:4px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#fdf1e4;border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:.9rem;font-weight:600}
+.card h3{margin-bottom:6px}
+
+#projects .grid2{align-items:start}
+.project{display:flex;flex-direction:column}
+.project .tag{font-size:.8rem;font-weight:700;color:var(--mint);text-transform:uppercase;letter-spacing:.05em}
+.project p{flex:1;margin:8px 0 14px;color:var(--muted)}
+.project img{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:14px;background:#f4e9dc}
+
+/* gallery */
+.gallery{columns:4 220px;column-gap:16px}
+.gallery figure{break-inside:avoid;margin-bottom:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.gallery figure:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(80,50,20,.12)}
+.gallery img{width:100%;display:block}
+.gallery figcaption{padding:10px 12px;font-size:.88rem;font-weight:700}
+.lightbox{position:fixed;inset:0;background:rgba(30,20,15,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:90vh;border-radius:10px}
+
+.contact{text-align:center}
+.contact .card{max-width:620px;margin:0 auto;padding:40px}
+.contact p{color:var(--muted);margin:10px 0 22px}
+
+footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* walking cat along the bottom */
+.walker{position:fixed;bottom:6px;left:-120px;width:90px;z-index:30;pointer-events:none;animation:walk 26s linear infinite}
+.walker .legs path{animation:step .4s ease-in-out infinite alternate}
+.walker .legs path:nth-child(2n){animation-delay:.2s}
+.walker .wtail{transform-origin:18px 30px;animation:wag 1s ease-in-out infinite}
+@keyframes walk{0%{left:-120px;transform:scaleX(1)}48%{left:calc(100% + 20px);transform:scaleX(1)}50%{left:calc(100% + 20px);transform:scaleX(-1)}98%{left:-120px;transform:scaleX(-1)}100%{left:-120px;transform:scaleX(1)}}
+@keyframes step{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.walker{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#top" class="logo">Kathty<span>.</span></a>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#design" class="hide-sm">Design</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="eyebrow">Melbourne, VIC · Open to work</span>
+    <h1>Hi, I'm Kathty. I keep things <em>organised</em>, help people, and design things.</h1>
+    <p class="lead">RMIT Bachelor of IT graduate (with Distinction) with hands-on experience in office administration, customer service, IT support and graphic design.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <p class="langs">🗣️ English · ລາວ Lao · ไทย Thai &nbsp;·&nbsp; 🚗 Driver's licence</p>
+  </div>
+  <div class="cat-stage" aria-hidden="true">
+    <svg class="bigcat" viewBox="0 0 300 300">
+      <ellipse cx="150" cy="282" rx="105" ry="10" fill="#efdcc6"/>
+      <path class="tail" d="M212 210 C 270 205, 280 140, 250 120" stroke="#c98a4b" stroke-width="20" fill="none" stroke-linecap="round"/>
+      <ellipse cx="150" cy="225" rx="78" ry="60" fill="#c98a4b"/>
+      <ellipse cx="150" cy="240" rx="45" ry="38" fill="#f3dcc0"/>
+      <ellipse cx="112" cy="276" rx="20" ry="11" fill="#c98a4b"/>
+      <ellipse cx="188" cy="276" rx="20" ry="11" fill="#c98a4b"/>
+      <g class="head">
+        <path class="ear-l" d="M88 105 L98 45 L135 88 Z" fill="#c98a4b"/>
+        <path d="M100 95 L104 62 L124 86 Z" fill="#f1a7a0"/>
+        <path d="M212 105 L202 45 L165 88 Z" fill="#c98a4b"/>
+        <path d="M200 95 L196 62 L176 86 Z" fill="#f1a7a0"/>
+        <ellipse cx="150" cy="130" rx="72" ry="62" fill="#c98a4b"/>
+        <path d="M130 75 q20 -10 40 0 q-20 18 -40 0" fill="#8a5a2b" opacity=".55"/>
+        <ellipse class="eye" cx="122" cy="128" rx="9" ry="12" fill="#2b2320"/>
+        <ellipse class="eye" cx="178" cy="128" rx="9" ry="12" fill="#2b2320"/>
+        <circle cx="125" cy="123" r="3" fill="#fff"/><circle cx="181" cy="123" r="3" fill="#fff"/>
+        <path d="M144 150 h12 l-6 7 z" fill="#d9485f"/>
+        <path d="M150 157 q-8 10 -16 4 M150 157 q8 10 16 4" stroke="#2b2320" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="105" cy="152" r="9" fill="#f1a7a0" opacity=".6"/><circle cx="195" cy="152" r="9" fill="#f1a7a0" opacity=".6"/>
+        <g stroke="#2b2320" stroke-width="1.6" stroke-linecap="round" opacity=".6">
+          <path d="M98 146 l-30 -5"/><path d="M98 153 l-30 3"/><path d="M202 146 l30 -5"/><path d="M202 153 l30 3"/>
+        </g>
+      </g>
+      <g class="zz" font-family="Fraunces,serif" font-weight="800" fill="#2f8f7a">
+        <text x="232" y="60" font-size="22">hi!</text>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<section id="about" class="about"><div class="wrap">
+  <div class="sec-title"><span class="paw">🐾</span><h2>About me</h2></div>
+  <p>I recently finished my Bachelor of Information Technology at RMIT University, graduating with Distinction. Alongside my studies I worked across administration, IT support, retail and hospitality, so I'm comfortable both behind a computer and in front of customers.</p>
+  <p>At work I've handled payroll, rosters, invoices and staff IT support, and I've designed logos, menus, posters and business cards for local businesses. I'm looking for a role in <b>office administration, customer service, front desk / reception or IT support</b> where I can keep learning and be useful from day one.</p>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="sec-title"><span class="paw">🐾</span><h2>Experience</h2></div>
+  <div class="timeline">
+    <div class="card job">
+      <div class="when">Nov 2026 – now</div>
+      <div>
+        <h3>Mail Officer (Christmas casual)</h3>
+        <div class="where">Australia Post, Bayswater · via Synergie</div>
+        <ul>
+          <li>Sorting and processing mail and parcels during the busy Christmas peak.</li>
+          <li>Working to tight daily deadlines as part of a shift team.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card job">
+      <div class="when">2024 – 2025</div>
+      <div>
+        <h3>IT &amp; Administration Assistant</h3>
+        <div class="where">Peetha Group of Companies · Ammy Thai &amp; Khmer Beauty Salon · Ammy Bangkok</div>
+        <ul>
+          <li>Managed payroll, staff rosters, scheduling and employee records.</li>
+          <li>Processed invoices and kept business records accurate and up to date.</li>
+          <li>Helped customers in person, by phone and by email.</li>
+          <li>Gave staff everyday IT support and helped improve daily processes.</li>
+          <li>Designed logos, menus, posters, price lists and business cards, and built a restaurant POS web app.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card job">
+      <div class="when">2021 – 2023</div>
+      <div>
+        <h3>Retail Customer Service Assistant</h3>
+        <div class="where">Amphai Thai Shop</div>
+        <ul>
+          <li>Greeted customers, answered product questions and processed cash and EFTPOS payments.</li>
+          <li>Restocked shelves, received deliveries and kept stock levels up to date.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:34px">
+    <div class="card">
+      <h3>🎓 Education</h3>
+      <p><b>Bachelor of Information Technology</b><br>RMIT University · 2024–2025 · Graduated with Distinction</p>
+      <p style="margin-top:10px"><b>Associate Degree &amp; Diploma of IT</b><br>RMIT University · 2022–2024</p>
+    </div>
+    <div class="card">
+      <h3>🧰 Skills</h3>
+      <div class="chips">
+        <span class="chip">Customer service</span><span class="chip">Payroll &amp; rosters</span><span class="chip">Invoicing</span>
+        <span class="chip">Xero</span><span class="chip">QuickBooks</span><span class="chip">Excel</span><span class="chip">Word</span>
+        <span class="chip">Canva</span><span class="chip">Figma</span><span class="chip">Cash &amp; EFTPOS</span>
+        <span class="chip">IT troubleshooting</span><span class="chip">HTML/CSS/JS</span><span class="chip">React</span>
+        <span class="chip">Tailwind CSS</span><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="sec-title"><span class="paw">🐾</span><h2>Projects</h2></div>
+  <div class="grid2">
+    <div class="card project">
+      <img src="projects/ammy-pos/assets/logo.png" alt="Ammy Bangkok restaurant logo" style="object-fit:contain;background:#fff">
+      <span class="tag">Web app · HTML, CSS, JavaScript</span>
+      <h3>Ammy Bangkok Restaurant POS</h3>
+      <p>A point-of-sale system I built for a real Thai restaurant: table orders, a kitchen display, payments and receipts, sales reports, staff PINs and a menu manager with photo upload. Data saves in the browser.</p>
+      <a class="btn" href="projects/ammy-pos/">Try the live demo →</a>
+      <small style="margin-top:8px;color:var(--muted)">Demo login PIN: 1234</small>
+    </div>
+    <div class="card project">
+      <span class="tag">University project · React, Tailwind, Figma</span>
+      <h3>Study Planner Website</h3>
+      <p>Designed in Figma and built with React and Tailwind CSS to help students plan their study time and track tasks.</p>
+    </div>
+    <div class="card project">
+      <span class="tag">University project · Cloud &amp; DevOps</span>
+      <h3>Cloud Deployment</h3>
+      <p>Deployed an application on AWS using Docker, Terraform, Ansible and a GitHub Actions pipeline for automated builds and releases.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="design"><div class="wrap">
+  <div class="sec-title"><span class="paw">🐾</span><h2>Graphic design</h2></div>
+  <p style="color:var(--muted);margin:-14px 0 26px">Logos, menus, posters and print work I designed for local Melbourne businesses and events. Click any piece to enlarge.</p>
+  <div class="gallery" id="gallery"></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <div class="card">
+    <h2>Let's work together</h2>
+    <p>I'm available for full-time office administration, customer service, front desk and IT support roles in Melbourne.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn primary" href="mailto:Kathtyphanhthavong11@gmail.com">Email me</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Kathty Phanhthavong · Made with code and a little help from my cat Cookie 🐈</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<svg class="walker" viewBox="0 0 100 60" aria-hidden="true">
+  <path class="wtail" d="M18 30 C 4 26, 2 10, 10 6" stroke="#c98a4b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <g class="legs" stroke="#a8713a" stroke-width="7" stroke-linecap="round">
+    <path d="M28 40 v14"/><path d="M38 40 v14"/><path d="M62 40 v14"/><path d="M72 40 v14"/>
+  </g>
+  <ellipse cx="50" cy="36" rx="32" ry="14" fill="#c98a4b"/>
+  <path d="M72 18 L75 4 L84 14 Z M90 18 L92 4 L83 13 Z" fill="#c98a4b"/>
+  <circle cx="82" cy="24" r="13" fill="#c98a4b"/>
+  <circle cx="86" cy="22" r="2" fill="#2b2320"/>
+  <path d="M93 27 l2 1" stroke="#d9485f" stroke-width="2" stroke-linecap="round"/>
+</svg>
+
+<script>
+const work = [
+  ["ammy-bangkok-logo","Ammy Bangkok – restaurant logo"],
+  ["restaurant-menu-1","Ammy Bangkok – buffet menu"],
+  ["restaurant-menu-2","Ammy Bangkok – wine & beer menu"],
+  ["salon-card-front","Ammy Thai & Khmer Beauty Salon – business card (front)"],
+  ["salon-card-back","Ammy Thai & Khmer Beauty Salon – business card (back)"],
+  ["salon-pricelist","Beauty salon price list"],
+  ["loyalty-card","Salon loyalty stamp card"],
+  ["christmas-party","Christmas party invitation"],
+  ["thai-night-poster","Thai Night party poster"],
+  ["show-poster","Copy Show event poster"],
+  ["bom-poster","Night of Party event poster"],
+  ["darunee-card","Peetha Lorn Wine of Australia – business card"],
+  ["victor-john-card","Peetha People Supply – logo card"],
+  ["ptt-card","T&T Travel Tour – business card"],
+  ["sticker","\"Homemade by me\" product sticker"],
+  ["wedding-invitation","Wedding invitation"]
+];
+const g = document.getElementById('gallery');
+work.forEach(([f,c])=>{
+  const fig=document.createElement('figure');
+  fig.innerHTML=`<img src="work/${f}.jpg" alt="${c.replace(/"/g,'&quot;')}" loading="lazy"><figcaption>${c}</figcaption>`;
+  fig.onclick=()=>{lb.querySelector('img').src=`work/${f}.jpg`;lb.classList.add('open')};
+  g.appendChild(fig);
+});
+const lb=document.getElementById('lightbox');
+lb.onclick=()=>lb.classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
